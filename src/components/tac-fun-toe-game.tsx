@@ -39,7 +39,7 @@ function Square({ value, onClick, isWinning }: { value: SquareValue; onClick: ()
         {value && (
           <PlayerIcon
             className={cn(
-              "h-12 w-12 md:h-20 md:w-20 animate-in fade-in zoom-in-75 duration-300",
+              "h-16 w-16 md:h-28 md:w-28 animate-in fade-in zoom-in-75 duration-300",
               value === 'X' ? 'text-primary' : 'text-foreground'
             )}
           />
