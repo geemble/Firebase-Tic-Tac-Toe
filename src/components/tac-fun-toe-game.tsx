@@ -5,6 +5,14 @@ import { useState, useEffect } from "react";
 import { X, RefreshCw, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { calculateWinner, type SquareValue } from "@/lib/game-logic";
 import { IconO } from "@/components/icons";
 import { cn } from "@/lib/utils";
@@ -175,15 +183,27 @@ export default function TacFunToeGame() {
         </div>
 
         <StatusDisplay winner={winner} isXNext={isXNext} />
-
-        {winner && (
-          <div className="animate-in fade-in duration-500">
-            <Button onClick={handlePlayAgain} size="lg" className="w-48">
-              Play Again
-            </Button>
-          </div>
-        )}
       </main>
+
+      <AlertDialog open={!!winner} onOpenChange={(open) => !open && handlePlayAgain()}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-center text-3xl">
+              {winner === 'draw' ? "It's a Draw!" : `Player ${winner} Wins!`}
+            </AlertDialogTitle>
+          </AlertDialogHeader>
+          {winner && winner !== 'draw' && (
+            <div className="flex justify-center items-center p-4">
+              <Trophy className="h-24 w-24 text-amber-400 animate-in fade-in zoom-in-50 duration-500" />
+            </div>
+          )}
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={handlePlayAgain} className="w-full">
+              Play Again
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
