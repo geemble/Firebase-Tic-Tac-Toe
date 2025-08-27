@@ -39,7 +39,7 @@ function Square({ value, onClick, isWinning }: { value: SquareValue; onClick: ()
         {value && (
           <PlayerIcon
             className={cn(
-              "h-16 w-16 md:h-28 md:w-28 animate-in fade-in zoom-in-75 duration-300",
+              "h-24 w-24 md:h-32 md:w-32 animate-in fade-in zoom-in-75 duration-300",
               value === 'X' ? 'text-primary' : 'text-foreground'
             )}
           />
@@ -169,7 +169,7 @@ export default function TacFunToeGame() {
           </CardContent>
         </Card>
 
-        <Card className="w-full max-w-xs sm:max-w-sm md:max-w-md p-2 bg-gray-500">
+        <Card className="w-full max-w-xs sm:max-w-sm md:max-w-md p-2 bg-slate-300">
           <CardContent className="p-0">
             <div className="grid grid-cols-3 gap-2">
               {board.map((square, i) => (
