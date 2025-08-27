@@ -169,18 +169,20 @@ export default function TacFunToeGame() {
           </CardContent>
         </Card>
 
-        <div className="w-full max-w-xs sm:max-w-sm md:max-w-md p-2 rounded-xl bg-muted">
-          <div className="grid grid-cols-3 gap-2">
-            {board.map((square, i) => (
-              <Square
-                key={i}
-                value={square}
-                onClick={() => handleSquareClick(i)}
-                isWinning={winningLine?.includes(i) ?? false}
-              />
-            ))}
-          </div>
-        </div>
+        <Card className="w-full max-w-xs sm:max-w-sm md:max-w-md p-2 bg-gray-500">
+          <CardContent className="p-0">
+            <div className="grid grid-cols-3 gap-2">
+              {board.map((square, i) => (
+                <Square
+                  key={i}
+                  value={square}
+                  onClick={() => handleSquareClick(i)}
+                  isWinning={winningLine?.includes(i) ?? false}
+                />
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         <StatusDisplay winner={winner} isXNext={isXNext} />
       </main>
