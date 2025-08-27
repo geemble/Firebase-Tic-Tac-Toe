@@ -26,7 +26,7 @@ function Square({ value, onClick, isWinning }: { value: SquareValue; onClick: ()
     <div
       className={cn(
         "flex items-center justify-center rounded-lg aspect-square transition-all duration-300 transform",
-        isWinning ? "bg-accent/30 scale-105" : "bg-background shadow-sm hover:shadow-md"
+        isWinning ? "bg-accent/30 scale-105" : "bg-card shadow-sm hover:shadow-md"
       )}
     >
       <Button
@@ -39,7 +39,7 @@ function Square({ value, onClick, isWinning }: { value: SquareValue; onClick: ()
         {value && (
           <PlayerIcon
             className={cn(
-              "h-10 w-10 md:h-16 md:w-16 animate-in fade-in zoom-in-75 duration-300",
+              "h-12 w-12 md:h-20 md:w-20 animate-in fade-in zoom-in-75 duration-300",
               value === 'X' ? 'text-primary' : 'text-foreground'
             )}
           />
