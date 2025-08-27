@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -141,8 +142,12 @@ export default function TacFunToeGame() {
 
       <main className="flex flex-col items-center w-full max-w-md gap-6">
         <Card className="w-full">
-          <CardHeader>
-            <CardTitle className="text-center text-lg font-medium text-muted-foreground">Scoreboard</CardTitle>
+          <CardHeader className="flex-row items-center justify-between">
+            <CardTitle className="text-lg font-medium text-muted-foreground">Scoreboard</CardTitle>
+            <Button onClick={handleResetGame} variant="ghost" size="sm">
+              <RefreshCw className="mr-2 h-4 w-4" />
+              Reset
+            </Button>
           </CardHeader>
           <CardContent className="flex justify-around items-center">
             <div className="text-center">
@@ -179,13 +184,6 @@ export default function TacFunToeGame() {
           </div>
         )}
       </main>
-
-      <footer className="absolute bottom-6">
-        <Button onClick={handleResetGame} variant="ghost" size="sm">
-          <RefreshCw className="mr-2 h-4 w-4" />
-          Reset Game
-        </Button>
-      </footer>
     </div>
   );
 }
